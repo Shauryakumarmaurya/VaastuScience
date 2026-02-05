@@ -1,0 +1,734 @@
+/* ============================================
+   VEDIC ALIGN - Premium Landing Page Styles
+   Cosmic Geometry Theme
+   ============================================ */
+
+/* CSS Variables */
+:root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --accent-gold: #d4af37;
+    --accent-gold-muted: rgba(212, 175, 55, 0.3);
+    --accent-gold-glow: rgba(212, 175, 55, 0.15);
+    --whatsapp-green: #25D366;
+
+    --font-heading: 'Cinzel', 'Times New Roman', serif;
+    --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --container-width: 1200px;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    font-weight: 300;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    font-size: 17px;
+    letter-spacing: 0.02em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+/* Container */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ============================================
+   HEADER & NAVIGATION
+   ============================================ */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--accent-gold-muted);
+}
+
+.nav-container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--accent-gold);
+    text-decoration: none;
+    letter-spacing: 0.2em;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-links a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent-gold);
+    transition: var(--transition-smooth);
+}
+
+.nav-links a:hover {
+    color: var(--accent-gold);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.mobile-menu-btn span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text-primary);
+    transition: var(--transition-smooth);
+}
+
+/* ============================================
+   HERO SECTION WITH SOLAR SYSTEM
+   ============================================ */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 24px 80px;
+}
+
+/* Solar System Animation */
+.solar-system {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    pointer-events: none;
+}
+
+.sun {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, var(--accent-gold), rgba(212, 175, 55, 0.3));
+    border-radius: 50%;
+    box-shadow: 0 0 30px var(--accent-gold-muted), 0 0 60px var(--accent-gold-glow);
+}
+
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.08);
+    border-radius: 50%;
+    will-change: transform;
+}
+
+.orbit-1 {
+    width: 120px;
+    height: 120px;
+    margin-left: -60px;
+    margin-top: -60px;
+    animation: orbit 25s linear infinite;
+}
+
+.orbit-2 {
+    width: 220px;
+    height: 220px;
+    margin-left: -110px;
+    margin-top: -110px;
+    animation: orbit 40s linear infinite;
+}
+
+.orbit-3 {
+    width: 340px;
+    height: 340px;
+    margin-left: -170px;
+    margin-top: -170px;
+    animation: orbit 55s linear infinite reverse;
+}
+
+.orbit-4 {
+    width: 480px;
+    height: 480px;
+    margin-left: -240px;
+    margin-top: -240px;
+    animation: orbit 70s linear infinite;
+}
+
+.orbit-5 {
+    width: 640px;
+    height: 640px;
+    margin-left: -320px;
+    margin-top: -320px;
+    animation: orbit 90s linear infinite reverse;
+}
+
+.planet {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    box-shadow: 0 0 10px var(--accent-gold-muted);
+}
+
+.planet-1 {
+    width: 4px;
+    height: 4px;
+    top: -2px;
+    left: 50%;
+    margin-left: -2px;
+}
+
+.planet-2 {
+    width: 5px;
+    height: 5px;
+    top: -2.5px;
+    left: 50%;
+    margin-left: -2.5px;
+}
+
+.planet-3 {
+    width: 6px;
+    height: 6px;
+    top: -3px;
+    left: 50%;
+    margin-left: -3px;
+}
+
+.planet-4 {
+    width: 4px;
+    height: 4px;
+    top: -2px;
+    left: 50%;
+    margin-left: -2px;
+}
+
+.planet-5 {
+    width: 5px;
+    height: 5px;
+    top: -2.5px;
+    left: 50%;
+    margin-left: -2.5px;
+}
+
+@keyframes orbit {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Hero Content */
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 800px;
+}
+
+.hero-headline {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 28px;
+    line-height: 1.15;
+    letter-spacing: 0.06em;
+}
+
+.hero-subheadline {
+    font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+    color: var(--text-secondary);
+    margin-bottom: 48px;
+    font-weight: 300;
+    max-width: 640px;
+    letter-spacing: 0.03em;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* CTA Button */
+.cta-btn {
+    display: inline-block;
+    padding: 18px 48px;
+    background: transparent;
+    color: var(--accent-gold);
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    border: 1px solid var(--accent-gold);
+    border-radius: 0;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.cta-btn:hover {
+    background: var(--accent-gold);
+    color: var(--bg-primary);
+    box-shadow: 0 0 30px var(--accent-gold-muted);
+}
+
+.cta-btn-secondary {
+    background: var(--accent-gold);
+    color: var(--bg-primary);
+}
+
+.cta-btn-secondary:hover {
+    background: transparent;
+    color: var(--accent-gold);
+}
+
+/* ============================================
+   INTRO SECTION
+   ============================================ */
+.intro-section {
+    padding: 100px 24px;
+    background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 400;
+    color: var(--accent-gold);
+    text-align: center;
+    margin-bottom: 36px;
+    letter-spacing: 0.1em;
+}
+
+.intro-text {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    letter-spacing: 0.025em;
+    line-height: 1.8;
+}
+
+.intro-text strong {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* ============================================
+   SERVICES SECTION
+   ============================================ */
+.services-section {
+    padding: 100px 24px;
+    background: var(--bg-secondary);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 50px;
+}
+
+.service-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--accent-gold-muted);
+    border-radius: 0;
+    padding: 48px 36px;
+    text-align: center;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-gold);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-icon svg {
+    width: 42px;
+    height: 42px;
+    color: var(--accent-gold);
+}
+
+.card-title {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 18px;
+    letter-spacing: 0.1em;
+}
+
+.card-description {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+    font-weight: 300;
+}
+
+/* ============================================
+   WHY CHOOSE US SECTION
+   ============================================ */
+.why-section {
+    padding: 80px 24px;
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+}
+
+.features-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.feature-icon {
+    font-size: 1.5rem;
+}
+
+.feature-text {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: var(--font-heading);
+}
+
+.feature-divider {
+    color: var(--accent-gold);
+    font-weight: 300;
+    font-size: 1.5rem;
+}
+
+/* ============================================
+   CONTACT SECTION
+   ============================================ */
+.contact-section {
+    padding: 100px 24px;
+    background: var(--bg-primary);
+    text-align: center;
+}
+
+.contact-text {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    letter-spacing: 0.02em;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+    padding: 32px 24px;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--accent-gold-muted);
+}
+
+.copyright {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+}
+
+/* ============================================
+   FLOATING WHATSAPP BUTTON
+   ============================================ */
+.whatsapp-float {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+.whatsapp-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--whatsapp-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    animation: pulse 2s infinite;
+}
+
+.whatsapp-icon svg {
+    width: 32px;
+    height: 32px;
+    color: white;
+}
+
+.whatsapp-label {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 400;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: translateX(10px);
+    transition: var(--transition-smooth);
+    letter-spacing: 0.02em;
+}
+
+.whatsapp-float:hover .whatsapp-label {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.whatsapp-float:hover .whatsapp-icon {
+    transform: scale(1.1);
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 992px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .solar-system {
+        width: 600px;
+        height: 600px;
+    }
+
+    .orbit-5 {
+        width: 500px;
+        height: 500px;
+        margin-left: -250px;
+        margin-top: -250px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(15, 23, 42, 0.98);
+        flex-direction: column;
+        padding: 24px;
+        gap: 20px;
+        border-bottom: 1px solid var(--accent-gold-muted);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .features-row {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .feature-divider {
+        display: none;
+    }
+
+    .solar-system {
+        width: 400px;
+        height: 400px;
+    }
+
+    .orbit-4,
+    .orbit-5 {
+        display: none;
+    }
+
+    .whatsapp-label {
+        display: none;
+    }
+
+    .whatsapp-float {
+        bottom: 16px;
+        right: 16px;
+    }
+
+    .whatsapp-icon {
+        width: 56px;
+        height: 56px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 100px 16px 60px;
+    }
+
+    .intro-section,
+    .services-section,
+    .why-section,
+    .contact-section {
+        padding: 60px 16px;
+    }
+
+    .service-card {
+        padding: 32px 24px;
+    }
+
+    .cta-btn {
+        padding: 14px 32px;
+        font-size: 0.7rem;
+    }
+
+    .solar-system {
+        width: 300px;
+        height: 300px;
+    }
+
+    .orbit-3 {
+        display: none;
+    }
+}
+
+/* ============================================
+   FADE-IN ANIMATIONS
+   ============================================ */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
